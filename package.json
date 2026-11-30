@@ -1,0 +1,16 @@
+{
+  "name": "smart-cemetery",
+  "private": true,
+  "workspaces": ["services/api"],
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "dev": "npm run dev --workspace services/api",
+    "build": "npm run build --workspace services/api",
+    "start": "npm run start --workspace services/api",
+    "check": "npm run check --workspace services/api",
+    "test": "npm run test --workspace services/api",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose stop db",
+    "db:migrate": "npm run db:migrate --workspace services/api"
+  }
+}

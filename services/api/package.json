@@ -8,10 +8,13 @@
     "start": "node --env-file-if-exists=../../.env dist/server.js",
     "check": "tsc --noEmit",
     "test": "node --test test/*.test.ts",
-    "db:migrate": "node --env-file=../../.env src/migrate.ts"
+    "db:migrate": "node --env-file=../../.env src/migrate.ts",
+    "db:seed": "node --env-file=../../.env src/migrate.ts seed",
+    "test:integration": "node --env-file=../../.env --test test/*.integration.ts"
   },
   "dependencies": {
     "express": "^5.3.0",
+    "jose": "^6.2.19",
     "pg": "^8.23.1"
   },
   "devDependencies": {

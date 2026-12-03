@@ -8,4 +8,7 @@ coverage/
 .DS_Store
 .idea/
 .vscode/
+supabase/signing_keys.json
+supabase/.temp/
+.local/
 

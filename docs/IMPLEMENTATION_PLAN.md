@@ -1,5 +1,9 @@
 # Rancangan Implementasi Smart Cemetery
 
+Keputusan terbaru dan status pelaksanaan: [MVP demo lokal A–G](MVP_LOCAL.md).
+Rancangan historis di bawah tidak lagi menentukan pilihan SDK Maps, staging,
+atau reset development. Auth lokal dan kendala runtime: [LOCAL_AUTH.md](LOCAL_AUTH.md).
+
 Tanggal: 30 November 2026. Acuan: seluruh dokumen `00_INDEX.md` sampai
 `28_GIT_WORKFLOW.md`, `DECISION_LOG.md`, dan enam ADR. Dokumen sumber disalin
 dengan isi asli; indeks ditambah tautan setup lokal. Dokumen ini menerjemahkan
@@ -185,9 +189,27 @@ Tes wajib sebelum demo:
 - Graph A–B=5, A–C=10, B–C=2 menghasilkan A–B–C sejauh 7.
 - Search p95 <1,5 detik, detail p95 <1 detik, Dijkstra <200 ms pada perangkat demo.
 
-## 9. Batas setup saat ini
+## 9. Status implementasi tahap 1
 
-Bootstrap tidak mengklaim fitur domain selesai. Tahap 0 menyediakan jalur menjalankan
-dan memeriksa aplikasi; tabel domain, seed, Auth, Maps, upload, reservasi, dan queue
-masih pekerjaan tahap berikutnya. Penyedia staging dipilih saat tahap 7 setelah
-API, migration, dan Android build siap. Tidak ada resource cloud dibuat pada setup ini.
+Hierarchy dan tabel pendukung seed, data dummy, enam endpoint publik, serta Flutter
+untuk browse/search/detail sudah dibuat. Seed RESERVED memiliki reservation aktif;
+profile dummy tidak dianggap akun Auth. Navigasi graph/peta, Auth, workflow reservasi,
+upload, dan queue tetap tahap berikutnya. Kontrak publik aktual tercatat pada
+`09_API_SPECIFICATION.md`; hasil verifikasi aktual pada `SETUP_STATUS.md`.
+Tidak ada resource cloud dibuat dan perubahan tahap 1 belum dicommit/push otomatis.
+
+## 10. Kelanjutan: navigasi demo (1 Desember 2026)
+
+Koordinat demo dipertahankan sesuai pilihan pengguna. Migration `003_navigation.sql`
+menambah graph dua arah dan relasi akses blok dengan composite FK antar-TPU.
+Seed navigation terpisah dijalankan dalam transaksi seed yang sama tanpa overwrite.
+Endpoint `GET /cemeteries/:id/navigation-graph` menampilkan graph aktif.
+Flutter menyediakan Dijkstra, Haversine, titik awal manual, tujuan akses blok,
+serta Maps eksternal melalui Android intent dengan fallback browser tanpa API key.
+
+Tahap 2 belum selesai penuh: Google Maps SDK, GPS otomatis,
+dan survei jalur kampus masih belum tersedia. Kelanjutan menambah skema jalur
+Flutter dan snapshot graph/detail TPU persisten di storage privat Android;
+menu Navigasi tersimpan dapat dibuka setelah restart tanpa koneksi.
+koordinat/jalur sintetis selalu diberi label demo dan bukan arahan lapangan.
+Auth dan mutation tetap tahap berikutnya. Perubahan tetap lokal tanpa commit/push.

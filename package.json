@@ -1,16 +1,29 @@
 {
   "name": "smart-cemetery",
   "private": true,
-  "workspaces": ["services/api"],
-  "engines": { "node": ">=22.18.0" },
+  "workspaces": [
+    "services/api"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
+    "auth:start": "node scripts/supabase-local.mjs start",
+    "auth:stop": "node scripts/supabase-local.mjs stop",
+    "auth:configure": "node scripts/supabase-local.mjs configure",
+    "auth:bootstrap": "node --env-file=.env services/api/src/bootstrap-auth.ts",
     "dev": "npm run dev --workspace services/api",
     "build": "npm run build --workspace services/api",
     "start": "npm run start --workspace services/api",
     "check": "npm run check --workspace services/api",
-    "test": "npm run test --workspace services/api",
+    "test": "node --test scripts/*.test.mjs && npm run test --workspace services/api",
     "db:up": "docker compose up -d db",
     "db:down": "docker compose stop db",
-    "db:migrate": "npm run db:migrate --workspace services/api"
+    "db:migrate": "npm run db:migrate --workspace services/api",
+    "db:seed": "npm run db:seed --workspace services/api",
+    "test:integration": "npm run test:integration --workspace services/api"
+  },
+  "devDependencies": {
+    "supabase": "3.4.0"
   }
 }
